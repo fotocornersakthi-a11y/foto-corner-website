@@ -1,0 +1,33 @@
+<!-- 1. Put 1000175326.jpg in your site's images folder (e.g. /images/) -->
+<!-- 2. Replace the existing "Reception Photography" card with this one -->
+
+<a class="gallery-card reception-card" href="#contact"
+   style="background-image: url('images/1000175326.jpg');">
+  <span class="card-label">Reception Photography</span>
+</a>
+
+<!-- 3. Add this CSS to your stylesheet -->
+<style>
+  .reception-card {
+    position: relative;
+    display: block;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.1;
+    text-decoration: none;
+  }
+  .reception-card .card-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem 0.75rem 0.9rem;
+    text-align: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  }
+</style>
