@@ -2,31 +2,361 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reception Photo Index</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto Corner Digital Studio | Puducherry</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; line-height: 1.5; }
-  h1 { font-size: 1.6rem; }
-  .photo { margin-bottom: 2.5rem; }
-  .photo img { width: 100%; height: auto; border-radius: 8px; display: block; }
-  .photo h2 { font-size: 1.1rem; margin: 0.8rem 0 0.3rem; }
-  .photo p { margin: 0; }
-  .filename { color: #666; font-size: 0.9rem; }
+  :root { --dark:#111620; --gold:#e6b05c; --gold-dark:#b07a2a; --cream:#fdf8f2; --text:#1d2330; --muted:#5b6170; --line:#e8e6e1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Roboto, system-ui, sans-serif; color:var(--text); background:#fff; line-height:1.55; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 1.25rem; }
+  section { padding:4rem 0; }
+  .eyebrow { display:block; text-align:center; font-size:.75rem; letter-spacing:.25em; color:var(--gold-dark); text-transform:uppercase; font-weight:600; }
+  h2.title { text-align:center; font-size:2rem; margin:.5rem 0 .5rem; }
+  .sub { text-align:center; color:var(--muted); margin:0 auto 2.5rem; max-width:640px; }
+  .btn { display:inline-block; padding:.8rem 1.3rem; border-radius:6px; font-weight:600; font-size:.95rem; background:var(--gold); color:#111; border:2px solid var(--gold); cursor:pointer; }
+  .btn.outline { background:transparent; color:#fff; border-color:#fff; }
+  .btn.dark { background:#111; color:#fff; border-color:#111; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; width:100%; text-align:center; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.5rem; box-shadow:0 2px 10px rgba(0,0,0,.03); }
+
+  .topbar { background:#0b0e14; color:#fff; font-size:.8rem; display:flex; justify-content:space-between; padding:.5rem 1.25rem; }
+  header { background:var(--dark); position:sticky; top:0; z-index:10; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; padding-top:.8rem; padding-bottom:.8rem; gap:1rem; flex-wrap:wrap; }
+  .logo { background:#000; color:#fff; padding:.6rem 1rem; font-weight:700; letter-spacing:.05em; border-radius:4px; }
+  .logo span { color:var(--gold); }
+  nav a { color:#fff; font-weight:600; font-size:.9rem; margin:0 .6rem; }
+  nav a:hover { color:var(--gold); }
+
+  .hero { background:linear-gradient(120deg,#151b26,#262a33); color:#fff; padding:5.5rem 0; }
+  .hero .tag { color:var(--gold); letter-spacing:.2em; font-size:.8rem; font-weight:600; }
+  .hero h1 { font-size:3rem; line-height:1.1; margin:.8rem 0; }
+  .hero h1 em { color:var(--gold); font-style:normal; display:block; }
+  .hero p { max-width:520px; color:#d6d9e0; }
+  .hero .btns { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.5rem; }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+  .logo-box { background:#000; color:#fff; border-radius:12px; aspect-ratio:1.3; display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:700; }
+  .logo-box span { color:var(--gold); }
+  .about { background:var(--cream); }
+  .about .eyebrow { text-align:left; }
+  .about h2 { font-size:2.2rem; margin:.5rem 0 1rem; }
+  .about p { color:var(--muted); }
+
+  .vm { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  .vm h3 { color:var(--gold-dark); letter-spacing:.05em; margin-top:0; }
+  .vm ul { padding-left:1.1rem; color:var(--muted); margin:0; }
+  .vm li { margin-bottom:.4rem; }
+
+  .team { background:var(--cream); }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
+  .person { text-align:center; }
+  .avatar { width:84px; height:84px; border-radius:50%; background:var(--dark); color:var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:2rem; font-weight:700; }
+  .person h4 { margin:.2rem 0; font-size:1rem; }
+  .person .role { color:var(--gold-dark); font-weight:600; font-size:.9rem; }
+  .person p { color:var(--muted); font-size:.9rem; margin:.4rem 0 0; }
+  .founder { border-color:var(--gold); }
+
+  .why { background:var(--dark); color:#fff; }
+  .why .eyebrow { color:var(--gold); }
+  .why h2.title { color:#fff; }
+  .checks { display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; }
+  .check { background:#1b2030; border:1px solid #2a3144; border-radius:8px; padding:1rem 1.1rem; font-weight:600; display:flex; align-items:center; gap:.7rem; }
+  .check i { font-style:normal; background:var(--gold); color:#111; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  .services { background:#fff; }
+  .svc { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .svc .card { padding:1.25rem; }
+  .svc .ic { font-size:1.6rem; }
+  .svc h4 { margin:.5rem 0 .3rem; }
+  .svc p { color:var(--muted); font-size:.9rem; margin:0; }
+
+  .gallery { background:#f6f6f6; }
+  .gal { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .tile { position:relative; aspect-ratio:3/4; border-radius:10px; background:linear-gradient(160deg,#2c3140,#6b5a45); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1rem; overflow:hidden; }
+  .tile .ic { font-size:2rem; margin-bottom:.5rem; }
+  .tile .lbl { position:absolute; left:0; right:0; bottom:0; padding:1.5rem .6rem .7rem; font-weight:600; background:linear-gradient(to top,rgba(0,0,0,.75),transparent); }
+
+  .contact { background:#fff; }
+  .form { max-width:760px; margin:0 auto; }
+  .form .row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .form label { display:block; font-size:.85rem; font-weight:600; margin-bottom:.3rem; }
+  .form input, .form select, .form textarea { width:100%; padding:.75rem; border:1px solid #d7d7d7; border-radius:6px; font:inherit; }
+  .form textarea { height:120px; }
+  .form .field { margin-bottom:1rem; }
+  .small { font-size:.8rem; color:var(--muted); text-align:center; margin-top:.5rem; }
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2rem; }
+  .info h3 { margin-top:0; }
+  .info p { color:var(--muted); margin:.3rem 0 1rem; }
+  .review { background:var(--dark); color:#fff; border-radius:12px; padding:1.75rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
+  .review h3 { color:var(--gold); margin:0 0 .4rem; }
+  .map { margin-top:1.5rem; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .map iframe { width:100%; height:320px; border:0; display:block; }
+  .final { background:linear-gradient(120deg,#151b26,#2a261e); color:#fff; text-align:center; padding:4rem 1rem; }
+  .final h2 { color:var(--gold); font-size:2.3rem; margin:.5rem 0; }
+  .final .btns { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; }
+  footer { background:var(--dark); color:#fff; text-align:center; padding:1.5rem 1rem; font-size:.85rem; }
+  footer .tag { color:var(--gold); font-weight:600; display:block; margin-bottom:.5rem; }
+
+  .float { position:fixed; bottom:1rem; z-index:20; font-weight:700; padding:.8rem 1.2rem; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .float.call { left:1rem; background:var(--gold); color:#111; }
+  .float.wa { right:1rem; background:#25d366; color:#fff; }
+
+  @media (max-width:900px){
+    .grid4 { grid-template-columns:repeat(2,1fr); }
+    .checks, .svc { grid-template-columns:repeat(2,1fr); }
+    .gal { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:640px){
+    .split, .vm, .info, .form .row { grid-template-columns:1fr; }
+    .hero h1 { font-size:2.2rem; }
+    .checks, .svc { grid-template-columns:1fr; }
+    nav { width:100%; text-align:center; }
+    nav a { margin:0 .4rem; font-size:.85rem; }
+    .gal { grid-template-columns:1fr 1fr; }
+  }
 </style>
 </head>
 <body>
-<h1>Reception Photo Index</h1>
 
-<div class="photo">
-  <img src="1000175326.jpg" alt="Couple portrait">
-  <h2>Couple portrait <span class="filename">(1000175326.jpg)</span></h2>
-  <p>The couple embrace in front of a warm bokeh backdrop of string lights. The bride wears a red and gold silk saree with green beaded jewelry and mehndi on her hands. The groom wears a navy suit, and he leans in close to her.</p>
-</div>
+<div class="topbar"><span>📍 Moolakulam, Puducherry</span><span>Call / WhatsApp: +91 96008 79738</span></div>
 
-<div class="photo">
-  <img src="1000175328.jpg" alt="Garland moment">
-  <h2>Garland moment <span class="filename">(1000175328.jpg)</span></h2>
-  <p>The couple stand side by side in pink rose garlands with white floral accents. The bride wears a red saree, a layered necklace, and a maang tikka. The groom wears a navy suit with a maroon tie. Guests are blurred in the background.</p>
-</div>
+<header>
+  <div class="wrap">
+    <div class="logo">FOTO <span>CORNER</span></div>
+    <nav>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Book Now</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="tag">PHOTOGRAPHY · VIDEOGRAPHY · MEMORIES</span>
+    <h1>Every moment.<em>Beautifully captured.</em></h1>
+    <p>From weddings and celebrations to portraits and little milestones, FOTO CORNER turns your special moments into memories you can keep forever.</p>
+    <div class="btns">
+      <a class="btn" href="#contact">Book a Photoshoot</a>
+      <a class="btn outline" href="#services">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap split">
+    <div class="logo-box">FOTO <span>CORNER</span></div>
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2>Capturing Moments.<br>Creating Memories.</h2>
+      <p><strong>Welcome to FOTO CORNER DIGITAL STUDIO, Puducherry.</strong></p>
+      <p>We are a professional photography and videography team passionate about capturing life's most beautiful moments. We specialize in weddings, pre-wedding shoots, birthdays, baby photoshoots, outdoor photography and special events.</p>
+      <p>Our goal is to turn every precious moment into a timeless memory through creativity, quality and dedication.</p>
+      <a class="btn" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Who We Are</span>
+    <h2 class="title">Our Vision &amp; Mission</h2>
+    <div class="vm" style="margin-top:2rem">
+      <div class="card">
+        <h3>OUR VISION</h3>
+        <p class="sub" style="margin:0;text-align:left">To become one of the most trusted photography studios, known for creativity, excellence and customer satisfaction.</p>
+      </div>
+      <div class="card">
+        <h3>OUR MISSION</h3>
+        <ul>
+          <li>To deliver high-quality photography and videography.</li>
+          <li>To capture genuine emotions and unforgettable moments.</li>
+          <li>To provide creative photo editing and album designing.</li>
+          <li>To offer professional and friendly customer service.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="wrap">
+    <span class="eyebrow">The People Behind the Camera</span>
+    <h2 class="title">Meet Our Team</h2>
+    <div class="grid4" style="margin-top:2rem">
+      <div class="card person founder">
+        <div class="avatar">S</div>
+        <h4>SAKTHIVELU</h4>
+        <div class="role">Founder &amp; Head Photographer</div>
+      </div>
+      <div class="card person">
+        <div class="avatar">📷</div>
+        <h4>Photography Team</h4>
+        <p>Capturing beautiful moments with creativity and professionalism.</p>
+      </div>
+      <div class="card person">
+        <div class="avatar">✨</div>
+        <h4>Creative Editing Team</h4>
+        <p>Transforming photographs and videos into stunning visual memories.</p>
+      </div>
+      <div class="card person">
+        <div class="avatar">🎬</div>
+        <h4>Videography Team</h4>
+        <p>Creating memorable stories through professional video production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <span class="eyebrow">Our Promise</span>
+    <h2 class="title">Why Choose Us?</h2>
+    <div class="checks" style="margin-top:2rem">
+      <div class="check"><i>✓</i>Professional Photography</div>
+      <div class="check"><i>✓</i>Creative &amp; Unique Concepts</div>
+      <div class="check"><i>✓</i>High-Quality Editing</div>
+      <div class="check"><i>✓</i>Dedicated Team</div>
+      <div class="check"><i>✓</i>Customized Packages</div>
+      <div class="check"><i>✓</i>Customer Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="eyebrow">What We Do</span>
+    <h2 class="title">Our Photography Services</h2>
+    <p class="sub">Choose a service and contact us for availability and package details.</p>
+    <div class="svc">
+      <div class="card"><div class="ic">💍</div><h4>Wedding Photography</h4><p>Beautiful coverage of your special day and its unforgettable moments.</p></div>
+      <div class="card"><div class="ic">🥂</div><h4>Reception Photography</h4><p>Elegant coverage of your reception, guests and celebrations.</p></div>
+      <div class="card"><div class="ic">❤️</div><h4>Pre-Wedding Photography</h4><p>Personal, romantic photos that tell your story.</p></div>
+      <div class="card"><div class="ic">💑</div><h4>Engagement Shoots</h4><p>Celebrate your engagement with beautiful, natural portraits.</p></div>
+      <div class="card"><div class="ic">📸</div><h4>Candid Photography</h4><p>Natural, unposed moments captured as they happen.</p></div>
+      <div class="card"><div class="ic">🎞️</div><h4>Cinematic Films &amp; Drone</h4><p>Wedding films, event videography and aerial coverage, subject to location permissions.</p></div>
+      <div class="card"><div class="ic">🤰</div><h4>Maternity Photography</h4><p>Gentle, beautiful portraits to celebrate this special time.</p></div>
+      <div class="card"><div class="ic">🧒</div><h4>Kids Indoor &amp; Outdoor</h4><p>Fun, lively portraits of children in the studio or outdoors.</p></div>
+      <div class="card"><div class="ic">🧸</div><h4>Baby Photoshoot &amp; Props</h4><p>Adorable portraits of your little one with safe, cute props.</p></div>
+      <div class="card"><div class="ic">🌸</div><h4>Puberty Photoshoot</h4><p>Traditional and modern portraits for this milestone ceremony.</p></div>
+      <div class="card"><div class="ic">🎂</div><h4>Birthday &amp; Events</h4><p>Capture celebrations, gatherings and milestone events.</p></div>
+      <div class="card"><div class="ic">✨</div><h4>Photo Editing</h4><p>Careful retouching and enhancement for your photographs.</p></div>
+      <div class="card"><div class="ic">📚</div><h4>Wedding Albums</h4><p>Printed albums to revisit your memories for years.</p></div>
+      <div class="card"><div class="ic">🪪</div><h4>Passport Size Photos</h4><p>Convenient passport and ID photographs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">Our Work</span>
+    <h2 class="title">Moments in Our Gallery</h2>
+    <p class="sub">Explore the kinds of photography we do. Message us on WhatsApp to see sample albums.</p>
+    <div class="gal">
+      <div class="tile" style="background:none;padding:0"><img src="wedding-gallery.jpg" alt="Wedding Photography" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"><span class="lbl">Wedding Photography</span></div>
+      <div class="tile"><div class="ic">🤰</div>Maternity Photography</div>
+      <div class="tile"><div class="ic">❤️</div><span class="lbl">Pre-Wedding Photography</span></div>
+      <div class="tile"><div class="ic">🧒</div>Kids Indoor &amp; Outdoor</div>
+      <div class="tile"><div class="ic">🌸</div>Puberty Photoshoot</div>
+      <div class="tile"><div class="ic">🎂</div>Birthday &amp; Events</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Let's Create Memories</span>
+    <h2 class="title">Contact &amp; Booking</h2>
+    <p class="sub">Send us a message with your event date and the service you need.</p>
+
+    <form class="form card" id="enquiry">
+      <h3 style="margin-top:0">Send us an enquiry</h3>
+      <p class="small" style="text-align:left;margin:0 0 1.2rem">Fill in your details and tap the button. Your message opens in WhatsApp, ready to send to us.</p>
+      <div class="row">
+        <div><label for="name">Name *</label><input id="name" required placeholder="Your name"></div>
+        <div><label for="phone">Phone *</label><input id="phone" required placeholder="Your phone number"></div>
+      </div>
+      <div class="row">
+        <div><label for="email">Email</label><input id="email" type="email" placeholder="Your email (optional)"></div>
+        <div><label for="service">Service</label>
+          <select id="service">
+            <option value="">Select a service (optional)</option>
+            <option>Wedding Photography</option><option>Reception Photography</option><option>Pre-Wedding Photography</option>
+            <option>Engagement Shoots</option><option>Candid Photography</option><option>Cinematic Films &amp; Drone</option>
+            <option>Maternity Photography</option><option>Kids Indoor &amp; Outdoor</option><option>Baby Photoshoot &amp; Props</option>
+            <option>Puberty Photoshoot</option><option>Birthday &amp; Events</option><option>Photo Editing</option>
+            <option>Wedding Albums</option><option>Passport Size Photos</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="message">Message</label><textarea id="message" placeholder="Tell us your event date, place and what you need"></textarea></div>
+      <button class="btn wa" type="submit">Send on WhatsApp</button>
+      <p class="small">* Name and phone are required.</p>
+    </form>
+
+    <div class="info">
+      <div class="card">
+        <h3>Visit Our Studio</h3>
+        <strong>Address</strong>
+        <p>No. 10/A, Villianur Main Road, Opp. NEXA Car Showroom, Mothilal Nagar, Moolakulam, Puducherry – 605010.</p>
+        <a class="btn" href="https://maps.google.com/?q=FOTO+CORNER+Villianur+Main+Road+Puducherry" target="_blank">Get Directions</a>
+        <p><strong style="color:var(--text)">Phone / WhatsApp</strong><br>+91 96008 79738</p>
+        <p><strong style="color:var(--text)">Instagram</strong><br>@fotocorner_py</p>
+      </div>
+      <div class="card">
+        <h3>Ready to book?</h3>
+        <p>Tap below to start a WhatsApp conversation. We can discuss your requirements and share package details.</p>
+        <a class="btn wa" href="https://wa.me/919600879738" target="_blank">Message on WhatsApp</a>
+        <p style="margin-top:.8rem"><a class="btn dark" href="tel:+919600879738" style="color:#fff">Call Now</a></p>
+      </div>
+    </div>
+
+    <div class="review">
+      <div>
+        <h3>Loved your photos? Leave us a review</h3>
+        <div>Your Google review helps other families and couples find us. It takes less than a minute.</div>
+      </div>
+      <a class="btn" href="https://www.google.com/search?q=FOTO+CORNER+Puducherry" target="_blank">★ Review us on Google</a>
+    </div>
+
+    <div class="map">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=FOTO+CORNER+Villianur+Main+Road+Puducherry&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <span class="eyebrow" style="color:var(--gold)">FOTO CORNER DIGITAL STUDIO</span>
+  <h2>Let's Make Memories Together!</h2>
+  <p>Your moments are precious. We make them unforgettable.</p>
+  <div class="btns">
+    <a class="btn" href="https://wa.me/919600879738" target="_blank">Message on WhatsApp</a>
+    <a class="btn outline" href="tel:+919600879738">Call Now</a>
+  </div>
+</section>
+
+<footer>
+  <span class="tag">Every Picture Tells a Story. Let Us Tell Yours!</span>
+  © 2026 FOTO CORNER DIGITAL STUDIO · Puducherry · All rights reserved.
+</footer>
+
+<a class="float call" href="tel:+919600879738">Call Now</a>
+<a class="float wa" href="https://wa.me/919600879738" target="_blank">WhatsApp</a>
+
+<script>
+  document.getElementById('enquiry').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+    let text = 'Hello FOTO CORNER, I am ' + name + ' (' + phone + ').';
+    if (email) text += '\nEmail: ' + email;
+    if (service) text += '\nService: ' + service;
+    if (message) text += '\n' + message;
+    window.open('https://wa.me/919600879738?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
 </body>
 </html>
