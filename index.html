@@ -109,6 +109,30 @@
       .team-grid.one{grid-template-columns:minmax(0,320px);justify-content:center}
     @media(max-width:900px){.team-grid.one{grid-template-columns:minmax(0,320px)}}
     @media(max-width:620px){.team-grid.one{grid-template-columns:1fr}}
+  
+    .story .story-copy{max-width:800px;margin:0 auto;text-align:center}
+    .story .story-sub{color:#ad762b;font-size:20px;font-weight:bold;margin:0 0 22px}
+    .story .story-copy p{font-size:17px;line-height:1.8;color:var(--muted);margin:0 0 18px}
+    .story-stat{display:inline-block;margin:6px 0 26px;padding:10px 22px;border:1px solid var(--gold);border-radius:30px;background:#fff;color:#ad762b;font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+    .philo{background:var(--cream)}
+    .philo .philo-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 auto 34px;max-width:980px}
+    .philo .pl{background:#fff;border:1px solid #eee;border-radius:12px;padding:26px 20px;text-align:center;box-shadow:0 8px 25px #11111108}
+    .philo .pl b{display:block;font-size:26px;color:#ad762b;margin-bottom:6px}
+    .philo .pl span{color:var(--muted);font-size:16px}
+    .philo .philo-copy{max-width:760px;margin:0 auto;text-align:center}
+    .philo .philo-copy p{font-size:17px;line-height:1.8;color:var(--muted);margin:0 0 16px}
+    .why-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .why-card{border:1px solid #ffffff22;border-radius:12px;padding:22px;background:#ffffff0a}
+    .why-card b{display:block;color:#f0c477;font-size:19px;margin-bottom:8px}
+    .why-card span{color:#e4e4e8;font-size:15px;line-height:1.6}
+    .promise{background:linear-gradient(120deg,#2a2418,#11131b);color:#fff;text-align:center}
+    .promise .eyebrow{color:#f0c477;margin-bottom:18px}
+    .promise .p1{font-size:clamp(20px,3vw,28px);color:#e4e4e8;margin:0 auto 10px;max-width:760px}
+    .promise .p2{font-size:clamp(26px,4.4vw,42px);font-weight:bold;color:#f0c477;margin:0 auto 26px;max-width:760px;line-height:1.25}
+    .promise .sign{color:#fff;font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:14px;margin:0}
+    .promise .sign2{color:#c9c9d0;margin:4px 0 0;font-size:14px}
+    @media(max-width:900px){.why-cards{grid-template-columns:1fr 1fr}}
+    @media(max-width:620px){.philo .philo-lines,.why-cards{grid-template-columns:1fr}.story .story-copy p,.philo .philo-copy p{font-size:16px}}
   </style>
 </head>
 <body>
@@ -139,6 +163,29 @@
       </div>
     </div></section>
 
+    <section class="story" id="story"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our Story</div><h2>Every Moment Deserves to Be Remembered.</h2></div>
+      <div class="story-copy">
+        <p class="story-sub">A Journey Built on Family, Passion and Memories.</p>
+        <div class="story-stat">Our journey began before 2015</div>
+        <p>Our journey began before 2015, inspired by a family photography business and a simple belief: every beautiful moment deserves to be preserved forever.</p>
+        <p>What started with a passion for capturing family memories has grown into FOTO CORNER DIGITAL STUDIO, a photography and cinematography brand based in Puducherry.</p>
+        <p>We believe photography is more than clicking a button. It is about capturing emotions, preserving traditions and telling stories that families will cherish for generations.</p>
+        <p>From traditional weddings and beautiful pre-wedding celebrations to maternity sessions, newborn photography, birthdays, puberty ceremonies and family portraits, we take pride in being part of life’s most meaningful occasions.</p>
+      </div></div></section>
+
+    <section class="philo" id="philosophy"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our Philosophy</div><h2>Tradition. Creativity. Emotion.</h2></div>
+      <div class="philo-lines">
+        <div class="pl"><b>Tradition</b><span>in our roots.</span></div>
+        <div class="pl"><b>Creativity</b><span>in our vision.</span></div>
+        <div class="pl"><b>Emotion</b><span>in every frame.</span></div>
+      </div>
+      <div class="philo-copy">
+        <p>We combine the beauty of traditional photography with modern creativity, professional techniques and attention to detail.</p>
+        <p>Every family has a unique story. Our responsibility is to capture it with care, patience and dedication.</p>
+      </div></div></section>
+
     <section id="vision"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Who we are</div><h2>Our Vision &amp; Mission</h2></div>
       <div class="vm-grid">
@@ -157,15 +204,22 @@
       </div></div></section>
 
     <section class="why" id="why"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Our promise</div><h2>Why Choose Us?</h2></div>
-      <div class="why-grid">
-        <div class="why-item"><i>✓</i>Professional Photography</div>
-        <div class="why-item"><i>✓</i>Creative &amp; Unique Concepts</div>
-        <div class="why-item"><i>✓</i>High-Quality Editing</div>
-        <div class="why-item"><i>✓</i>Dedicated Team</div>
-        <div class="why-item"><i>✓</i>Customized Packages</div>
-        <div class="why-item"><i>✓</i>Customer Satisfaction</div>
+      <div class="section-head"><div class="eyebrow">Our promise to you</div><h2>Why FOTO CORNER?</h2></div>
+      <div class="why-cards">
+        <div class="why-card"><b>Experience</b><span>A photography journey that began before 2015.</span></div>
+        <div class="why-card"><b>Personal Attention</b><span>Every customer and every occasion matters.</span></div>
+        <div class="why-card"><b>Tradition</b><span>Respecting cultural values and family celebrations.</span></div>
+        <div class="why-card"><b>Creativity</b><span>Combining timeless photography with modern styles.</span></div>
+        <div class="why-card"><b>Quality</b><span>Giving attention to every photograph and every detail.</span></div>
       </div></div></section>
+
+    <section class="promise" id="promise"><div class="wrap">
+      <div class="eyebrow">Our Promise</div>
+      <p class="p1">We don’t just want you to remember how your special day looked.</p>
+      <p class="p2">We want you to remember how it felt.</p>
+      <p class="sign">FOTO CORNER DIGITAL STUDIO</p>
+      <p class="sign2">Capturing Moments. Creating Memories. &nbsp;·&nbsp; Puducherry, India.</p>
+    </div></section>
 
     <section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">What we do</div><h2>Our Photography Services</h2><p>Choose a service and contact us for availability and package details.</p></div>
       <div class="services">
